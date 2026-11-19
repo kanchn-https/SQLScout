@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Sandbox</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>SQL Sandbox</h1>
+    <label>Dataset:
+      <select id="dataset"></select>
+    </label>
+  </header>
+
+  <main>
+    <!-- left side: tables of the chosen dataset -->
+    <aside>
+      <h2>Tables</h2>
+      <div id="schema"></div>
+    </aside>
+
+    <!-- right side: write a query and see the result -->
+    <section>
+      <h2>Query</h2>
+      <textarea id="sql" spellcheck="false"></textarea>
+
+      <div class="bar">
+        <button id="run">Run query</button>
+        <span class="hint">Ctrl + Enter also works. Read-only, 100 rows max, 2 second limit.</span>
+      </div>
+
+      <div class="examples">Examples: <span id="examples"></span></div>
+
+      <div id="message"></div>
+      <div id="warnings"></div>
+      <div id="result"></div>
+
+      <div id="plan-box" hidden>
+        <h2>Query plan</h2>
+        <pre id="plan"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
